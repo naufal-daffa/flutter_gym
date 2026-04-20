@@ -11,18 +11,17 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
+      title: 'GymPro',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const MyHomePage(title: 'GymPro'),
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
-
   final String title;
 
   @override
@@ -30,27 +29,34 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
+  final List<IconData> icons = [
+    Icons.fitness_center,
+    Icons.bike_scooter,
+    Icons.directions_run_outlined,
+    Icons.favorite,
+    Icons.shopping_bag_rounded,
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        actions: [Icon(Icons.notifications)],
-        title: Center(child: Text("GymPro")),
-        leading: Icon(Icons.menu),
-      ),
-      body: Column(
-        children: [
+        leading: const Icon(Icons.menu),
+        actions: const [
           Padding(
-            padding: EdgeInsetsGeometry.only(right: 350, top: 20),
+            padding: EdgeInsets.only(right: 12),
+            child: Icon(Icons.notifications),
+          )
+        ],
+        title: const Center(child: Text("GymPro")),
+      ),
+
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Padding(
+            padding: EdgeInsets.only(left: 20, top: 20),
             child: Text(
               "Select Program",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -58,91 +64,40 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
 
           Padding(
-            padding: EdgeInsetsGeometry.only(top: 20),
-            child: Row(
-              children: [
-                Padding(
-                  padding: EdgeInsetsGeometry.only(left: 20, right: 20),
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    child: Icon(Icons.fitness_center, size: 30),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      elevation: 0,
-                      side: BorderSide(color: Colors.black, width: 2),
-                      shape: CircleBorder(),
-                      padding: EdgeInsets.all(20),
+            padding: const EdgeInsets.only(top: 20),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: icons.map((icon) {
+                  return Padding(
+                    padding: const EdgeInsets.only(left: 15),
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.transparent,
+                        elevation: 0,
+                        side: const BorderSide(color: Colors.black, width: 2),
+                        shape: const CircleBorder(),
+                        padding: const EdgeInsets.all(20),
+                      ),
+                      child: Icon(icon, size: 30, color: Colors.black),
                     ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsetsGeometry.only(right: 20),
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    child: Icon(Icons.bike_scooter, size: 30),
-                    style: ElevatedButton.styleFrom(
-                      shape: CircleBorder(),
-                      backgroundColor: Colors.transparent,
-                      elevation: 0,
-                      side: BorderSide(color: Colors.black, width: 2),
-                      padding: EdgeInsets.all(20),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsetsGeometry.only(right: 20),
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    child: Icon(Icons.directions_run_outlined, size: 30),
-                    style: ElevatedButton.styleFrom(
-                      shape: CircleBorder(),
-                      backgroundColor: Colors.transparent,
-                      elevation: 0,
-                      side: BorderSide(color: Colors.black, width: 2),
-                      padding: EdgeInsets.all(20),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsetsGeometry.only(right: 20),
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    child: Icon(Icons.heart_broken, size: 30),
-                    style: ElevatedButton.styleFrom(
-                      shape: CircleBorder(),
-                      backgroundColor: Colors.transparent,
-                      elevation: 0,
-                      side: BorderSide(color: Colors.black, width: 2),
-                      padding: EdgeInsets.all(20),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsetsGeometry.only(right: 20),
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    child: Icon(Icons.shopping_bag_rounded, size: 30),
-                    style: ElevatedButton.styleFrom(
-                      shape: CircleBorder(),
-                      backgroundColor: Colors.transparent,
-                      elevation: 0,
-                      side: BorderSide(color: Colors.black, width: 2),
-                      padding: EdgeInsets.all(20),
-                    ),
-                  ),
-                ),
-              ],
+                  );
+                }).toList(),
+              ),
             ),
           ),
+
           Expanded(
             child: ListView.builder(
               itemCount: 5,
               itemBuilder: (context, index) {
-                return Card(
+                return const Card(
+                  margin: EdgeInsets.symmetric(horizontal: 15, vertical: 8),
                   child: ListTile(
-                    leading: Icon(Icons.fitness_center,),
-                    title: Text("test"),
-                    subtitle: Text("Gaktau Tulisan nya apaan"),
+                    leading: Icon(Icons.fitness_center),
+                    title: Text("Workout Plan"),
+                    subtitle: Text("Deskripsi program gym disini"),
                   ),
                 );
               },
